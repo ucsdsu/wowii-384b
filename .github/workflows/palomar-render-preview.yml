@@ -1,0 +1,23 @@
+name: Palomar v1.0.0 render preview
+'on':
+  push:
+    branches: [codex/palomar-render-preview-v1]
+
+permissions:
+  contents: read
+
+jobs:
+  render-preview:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/render-challenge.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+    with:
+      repository: ucsdsu/wowii-384b
+      commit: a5dfa4e081ccb3093c5505e48e765c417d03ccbb
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
+      challenge_sha256: a65a27823e6963ec33bd1a19f4686c3318ff450d0495bc01eb71b1f73411f422
+      request_id: a5dfa4e081ccb3093c5505e48e765c41
+      execution_profile: palomar-standard-v1
+      challenge_path: Challenge.lean
+      solution_path: Solution.lean
+      comparator_config_path: comparator.json
+      lakefile_path: lakefile.toml
+      lean_toolchain_path: lean-toolchain

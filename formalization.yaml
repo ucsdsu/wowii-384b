@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 384b"
+  description: >-
+    A 2-dominating set in a graph contains at least two neighbors of every
+    vertex outside the set. For each vertex, count the triangles that contain
+    it. Let t be the number of distinct counts. We prove that every connected
+    simple graph with n > 2 vertices has a 2-dominating set of size at most
+    floor(n - t/2). The Lean proof combines graph reductions with finite
+    certificates checked by the kernel. This source-based project adapts the
+    Formal Conjectures statement. This repository contains the proof development.
+  authors: ["Jon Stenstrom"]
+  responsible_maintainers: ["Jon Stenstrom"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69"]
+
+sources:
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc, 384b"
+    authors: ["E. DeLaVina"]
+    relationship: background
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+  - title: "Formal Conjectures, GraphConjecture384b"
+    relationship: adapts
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture384b.lean"
+    license: "Apache-2.0"
+    note: >-
+      Source of the theorem statement and the three SimpleGraph definitions
+      in Degrees.lean and Domination.lean. The adaptation concerns the
+      statement and definitions. The upstream file contains no proof.
+  - title: "WOWII 384b, distinct triangle counts and 2-domination"
+    relationship: background
+    location: "https://github.com/FlareZ123/sniper/blob/43d28d0eaeababfdbaa4155888977360a85e5245/problems/wowii-384b-distinct-triangles-2domination/README.md"
+    note: >-
+      A post-proof search located this earlier computer-assisted proof
+      claim dated December 4, 2026. It shares a reduction to vertices of
+      degree at least three and closes terminal cases through analytic
+      lemmas and checked graph refutations. Its authors describe internal
+      review. This source is credited as background.
+
+  - title: "Triangle counts and 2-domination"
+    relationship: background
+    location: "https://github.com/Berserk-hub150/Graffiti384b-Review/blob/62dcc6d40132737828f1cfbb159812a74e53a039/README.md"
+    note: >-
+      The review draft dated December 12, 2026 presents a computer-assisted
+      argument for the same inequality and reports internal audit.
+      This source is credited as background.
+
+related_formalizations:
+  - id: "https://github.com/vexpaer/justsomepaper/commit/c7864883ca4d852ec1d78f7ed2bb86c373263786"
+    relationship: other
+    note: >-
+      The Max-Cut project reports partial Lean results for Conjecture 384b.
+      We cite it as related work without claiming a priority relationship.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture384b.lean"
+    relationship: builds-on
+    note: "The advertised theorem restates the upstream conjecture under a separate namespace."
+
+status:
+  scope: >-
+    All finite connected simple graphs with more than two vertices.
+    The proof does not assume a bound on graph size. Challenge contains
+    one intentional statement hole for Comparator. The proof does not
+    import Challenge. The counts below cover the proof only.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex agents including Sol, Terra and Astra contributed substantially
+        to mathematical development, Lean proofs, Python certificate generation,
+        verification and review. These are agent names. Exact model versions
+        have not been established.
+      prompting_notes: >-
+        The work targeted the full upstream statement with kernel-checked
+        proofs and no additional axioms. Agents investigated residual cases,
+        implemented proofs and checked generated certificates.
+  notes: >-
+    The project used extensive AI assistance. The proof development includes
+    the finite witnesses as Lean data. Checking them requires no external
+    solver. Project notes also credit an agent labeled Opus with proof
+    planning review and work on JointEarLemmas. The exact runtime and
+    version are unconfirmed. The named author is responsible for the submission.
+
+fidelity:
+  divergences: >-
+    The Challenge uses Mathlib imports and includes the upstream graph
+    definitions directly. Its namespace differs from the upstream theorem.
+    No change to the mathematical statement is known.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Codex agents"]
+  notes: >-
+    Agents compared the theorem and definitions with upstream and reviewed
+    proof dependencies. Lean 4.35.0-rc2 built Solution and reported only the
+    three standard axioms for both the proof theorem and the submission
+    theorem. A local comparison of the exported declarations matched the
+    Challenge statement and its reachable definitions.
+    The Solution export passed local replay by Lean, NanoDa, and the
+    macOS ARM64 build of con-ron from Lean 4.37.0-rc2.
+    No human line-by-line review or Palomar acceptance is claimed.
+    Novelty is unknown.
+
+alignment:
+  namespace: "Wowii384bSubmission"
+  statements:
+    - source: "Written on the Wall II, Conjecture 384b"
+      lean: "Wowii384bSubmission.conjecture384b"
+      module: "Solution"
+      status: proved
+      note: >-
+        Solution applies WrittenOnTheWallII.GraphConjecture384b.conjecture384b
+        from Wowii384b to the same graph and hypotheses.
+
+acknowledgements: >-
+  The project uses Lean and Mathlib. The Formal Conjectures authors supplied
+  the Lean statement and graph definitions used here.

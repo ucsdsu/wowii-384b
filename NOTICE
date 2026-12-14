@@ -1,0 +1,22 @@
+Written on the Wall II, Conjecture 384b
+
+This project includes material adapted from google-deepmind/formal-conjectures,
+distributed under the Apache License, Version 2.0. See LICENSE.
+
+Copyright 2026 The Formal Conjectures Authors.
+FormalConjectures/WrittenOnTheWallII/GraphConjecture384b.lean
+Git blob 13d9e2f7ca1dbc1d30caffe098732c7747f642ad
+FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Degrees.lean
+Git blob 185aee506d5a32e4e776df69137be069e04e323b
+
+Copyright 2025 The Formal Conjectures Authors.
+FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Domination.lean
+Git blob f6f96a2d2bf8e03e6bd2f7e08df97927933da397
+
+Challenge.lean, Solution.lean, Wowii384b.lean and Wowii384b/Defs.lean use
+the theorem statement or graph definitions from those files. This project
+changes the imports and documentation, supplies a proof, and adds a separate
+namespace for the declarations compared by Comparator.
+
+Source repository
+https://github.com/google-deepmind/formal-conjectures
